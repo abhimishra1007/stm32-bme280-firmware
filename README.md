@@ -8,6 +8,16 @@ are configured directly from the STM32F401 reference manual (RM0368).
 > Needs the hardware to run: a Nucleo-F401RE and a BME280 breakout board.
 > The compensation math has host-side unit tests that run on any PC.
 
+## Start here
+
+If you only have a few minutes, look at these:
+
+1. [`i2c.c`](src/i2c.c): the interrupt-driven I2C driver, including the separate 1-byte, 2-byte and longer receive steps this chip needs.
+2. [`startup.c`](src/startup.c) and [`stm32f401.h`](include/stm32f401.h): the vector table, reset handler and register map, written by hand instead of using ST's libraries.
+3. [`bme280_compensate.c`](src/bme280_compensate.c) with [its tests](test/test_bme280.c): the sensor math, which runs on a PC as well as the board.
+
+The firmware builds with warnings treated as errors and comes to 3,560 bytes. The four tests cover the sensor math. The drivers have no automated tests.
+
 ## What it does
 
 - **Clock setup**: HSI 16 MHz -> PLL -> 84 MHz SYSCLK, APB1 at 42 MHz, 2 flash wait states.
